@@ -103,11 +103,15 @@ namespace ControlEstudiantes
                 if (materia.ToLower() == "salir")
                     break;
 
-                Console.WriteLine("Ingrese la nota:");
                 double nota;
-                while (!double.TryParse(Console.ReadLine(), out nota))
+                while (true)
                 {
-                    Console.WriteLine("Nota inválida. Ingrese un número válido:");
+                    Console.WriteLine("Ingrese la nota (0 a 100):");
+                    if (double.TryParse(Console.ReadLine(), out nota) && nota >= 0 && nota <= 100)
+                    {
+                        break;
+                    }
+                    Console.WriteLine("Nota inválida. Debe estar entre 0 y 100.");
                 }
 
                 estudiante.notasDelEstudiante.Add(new NotaMateria { materia = materia, nota = nota });

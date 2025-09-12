@@ -39,8 +39,16 @@ namespace ControlEstudiantes
                         AgregarEstudiante(estudiantes);
                         break;
                     case 2:
-                        MostrarEstudiantesRegistrados(estudiantes);
-                        break;
+                        if (estudiantes.Count != 0)
+                        {
+                            MostrarEstudiantesRegistrados(estudiantes);
+                        } else
+                        {
+                            Console.Clear();
+                            Console.WriteLine("No hay estudiantes registrados. Presione enter para regresar al menú.");
+                            Console.ReadKey();
+                        }
+                            break;
                     case 3:
                         AgregarNotaAEstudiante(estudiantes);
                         break;
@@ -161,6 +169,7 @@ namespace ControlEstudiantes
                 else
                 {
                     Console.WriteLine("No se encontró un estudiante con ese CIF.");
+                    Console.WriteLine("Presione enter para regresar al menú");
                 }
             }
             else if (respuesta == "n")
